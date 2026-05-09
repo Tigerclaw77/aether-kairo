@@ -20,6 +20,7 @@ const config: Config = {
           blue: "#76a9ff",
           silver: "#c7d1dc",
           gold: "#d6b469",
+          yellow: "#d9c76f",
           ember: "#c78358",
           mint: "#80c9bc"
         },

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 type BadgeProps = {
   children: ReactNode;
-  tone?: "blue" | "gold" | "silver" | "mint" | "ember";
+  tone?: "blue" | "gold" | "silver" | "mint" | "ember" | "yellow";
   className?: string;
 };
 
@@ -12,7 +12,8 @@ const tones = {
   gold: "border-aether-gold/35 bg-aether-gold/10 text-amber-100",
   silver: "border-slate-300/20 bg-slate-300/10 text-slate-100",
   mint: "border-aether-mint/30 bg-aether-mint/10 text-teal-100",
-  ember: "border-aether-ember/30 bg-aether-ember/10 text-orange-100"
+  ember: "border-aether-ember/30 bg-aether-ember/10 text-orange-100",
+  yellow: "border-aether-yellow/30 bg-aether-yellow/10 text-yellow-100"
 };
 
 export function Badge({ children, tone = "silver", className }: BadgeProps) {

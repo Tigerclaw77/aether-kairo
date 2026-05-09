@@ -10,11 +10,11 @@ export function UnitSidebar() {
       <div className="border-b border-white/10 pb-6">
         <p className="aether-kicker">Aether Kairo</p>
         <h1 className="mt-3 font-display text-[2.35rem] leading-none text-slate-50">
-          Intelligence Staff
+          Opportunity Staff
         </h1>
         <p className="mt-4 text-sm leading-6 text-slate-400">
-          A persistent opportunity operations desk for discovery, monitoring, memory,
-          coordination, and executive guidance.
+          A coordinated intelligence staff scanning categories, ranking leverage, recalling
+          patterns, and turning openings into next moves.
         </p>
       </div>
 

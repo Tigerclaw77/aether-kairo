@@ -9,12 +9,12 @@ import {
 } from "lucide-react";
 
 export type UnitStatus =
-  | "Scouting"
+  | "Scanning"
   | "Watching"
-  | "Planning"
-  | "Coordinating"
+  | "Positioning"
+  | "Routing"
   | "Recalling"
-  | "Advising";
+  | "Prioritizing";
 
 export type Tone = "blue" | "gold" | "silver" | "mint" | "ember";
 
@@ -29,335 +29,506 @@ export type CoreUnit = {
   Icon: LucideIcon;
 };
 
+export type OpportunityCategory =
+  | "AI"
+  | "Healthcare"
+  | "Finance"
+  | "Retail"
+  | "Crypto"
+  | "Ecommerce"
+  | "Compliance"
+  | "SaaS"
+  | "Local Services"
+  | "Domains"
+  | "Manufacturing"
+  | "Automation";
+
+export type Opportunity = {
+  id: string;
+  title: string;
+  elevatorPitch: string;
+  category: OpportunityCategory;
+  quickRoiScore: number;
+  longRoiScore: number;
+  opportunityScore: number;
+  timeTo10k: "Immediate" | "2-4 weeks" | "1-3 months" | "3-6 months";
+  timeTo100k: "2-4 weeks" | "1-3 months" | "3-6 months" | "6-12 months";
+  timeTo1m: "3-6 months" | "6-12 months" | "12-24 months" | "24+ months";
+  timeToLaunch: "Immediate" | "2-4 weeks" | "1-3 months" | "3-6 months";
+  capitalRequirement: "Low" | "Moderate" | "High";
+  launchDifficulty: "Low" | "Moderate" | "Hard" | "Complex";
+  competitionDensity: "Sparse" | "Moderate" | "Dense";
+  momentum: number;
+  confidence: number;
+  suggestedNextStep: string;
+  signal: string;
+  risk: string;
+  staff: {
+    signal: string;
+    watch: string;
+    forge: string;
+    relay: string;
+    vault: string;
+    adviser: string;
+  };
+};
+
+export const categories: OpportunityCategory[] = [
+  "AI",
+  "Healthcare",
+  "Finance",
+  "Retail",
+  "Crypto",
+  "Ecommerce",
+  "Compliance",
+  "SaaS",
+  "Local Services",
+  "Domains",
+  "Manufacturing",
+  "Automation"
+];
+
 export const coreUnits: CoreUnit[] = [
   {
     name: "Signal",
     label: "Scout - Opportunity Discovery",
-    role: "Surfaces emerging markets, weak signals, competitor movement, and unusual demand patterns.",
+    role: "Surfaces weak signals, demand pockets, category shifts, and asymmetric openings.",
     temperament: "Exploratory, analytical, curious.",
-    status: "Scouting",
-    load: 74,
+    status: "Scanning",
+    load: 82,
     accent: "mint",
     Icon: RadioTower
   },
   {
     name: "Watch",
     label: "Lookout - Monitoring & Alerts",
-    role: "Tracks regulatory shifts, market movement, execution risk, and changing assumptions.",
+    role: "Flags saturation, regulatory movement, execution risk, and changing assumptions.",
     temperament: "Vigilant, cautious, precise.",
     status: "Watching",
-    load: 68,
+    load: 69,
     accent: "blue",
     Icon: Eye
   },
   {
     name: "Forge",
     label: "Strategist - Planning & Creation",
-    role: "Turns selected opportunities into plans, narratives, offers, and execution paths.",
+    role: "Suggests monetization, positioning, launch paths, and execution angles.",
     temperament: "Constructive, strategic, decisive.",
-    status: "Planning",
-    load: 81,
+    status: "Positioning",
+    load: 77,
     accent: "ember",
     Icon: Hammer
   },
   {
     name: "Relay",
     label: "Coordinator - Workflow Orchestration",
-    role: "Delegates work between units, sequences reviews, and keeps the intelligence loop moving.",
+    role: "Links related opportunities and sequences follow-up investigations.",
     temperament: "Connective, adaptive, timing-aware.",
-    status: "Coordinating",
-    load: 57,
+    status: "Routing",
+    load: 61,
     accent: "silver",
     Icon: Route
   },
   {
     name: "Vault",
     label: "Archivist - Memory & Records",
-    role: "Recalls decisions, past patterns, source context, and institutional memory.",
+    role: "Recalls historical parallels, prior investigations, and pattern memory.",
     temperament: "Stable, persistent, grounded.",
     status: "Recalling",
-    load: 49,
+    load: 53,
     accent: "gold",
     Icon: Archive
   },
   {
     name: "Adviser",
     label: "Executive Guidance & Synthesis",
-    role: "Converts intelligence into recommended priorities, tradeoffs, and executive guidance.",
+    role: "Prioritizes leverage, synthesizes recommendations, and highlights asymmetric paths.",
     temperament: "Calm, intelligent, executive-level.",
-    status: "Advising",
-    load: 86,
+    status: "Prioritizing",
+    load: 88,
     accent: "gold",
     Icon: Compass
   }
 ];
 
-export const activeObjectives = [
+export const opportunities: Opportunity[] = [
   {
-    id: "OBJ-014",
-    title: "Identify underserved AI compliance markets",
-    status: "Active investigation",
-    priority: "P1",
-    owner: "Adviser",
-    progress: 68,
+    id: "OP-1007",
+    title: "AI compliance readiness clinics for regional healthcare groups",
+    elevatorPitch:
+      "A focused advisory package helping clinics document AI use, vendor risk, and governance before state-level scrutiny intensifies.",
+    category: "Compliance",
+    quickRoiScore: 96,
+    longRoiScore: 92,
+    opportunityScore: 97,
+    timeTo10k: "2-4 weeks",
+    timeTo100k: "1-3 months",
+    timeTo1m: "12-24 months",
+    timeToLaunch: "2-4 weeks",
+    capitalRequirement: "Low",
+    launchDifficulty: "Moderate",
+    competitionDensity: "Sparse",
+    momentum: 94,
     confidence: 91,
-    confidenceTrend: "+6%",
-    momentum: "+12%",
-    momentumLabel: "Signal strength increased in the last 8 hours",
-    opportunityScore: 86,
-    risk: "Medium",
-    urgency: "Action window narrowing",
-    lifecycle: "Synthesis",
-    window: "18 days",
-    pressure: "Market saturation risk increasing",
-    escalation: "Executive review in 14 min",
-    thesis:
-      "Mid-market healthcare and municipal operators are moving faster than advisory supply can absorb.",
-    recommendation:
-      "Adviser recommends selecting the healthcare compliance wedge before competitor messaging hardens.",
-    nextDecision: "Choose first wedge market and outreach posture.",
-    recentDevelopments: [
-      "Signal strength increased 12% in the last 8 hours.",
-      "Watch elevated regulatory monitoring priority after new state guidance.",
-      "Forge prepared revised positioning around audit-readiness pressure."
-    ],
-    units: [
-      { name: "Signal", contribution: "Found 11 demand clusters with low vendor density." },
-      { name: "Watch", contribution: "Monitoring state-level compliance language and buyer urgency." },
-      { name: "Vault", contribution: "Matched two prior advisory-entry windows." },
-      { name: "Adviser", contribution: "Preparing wedge-market recommendation." }
-    ]
+    suggestedNextStep: "Draft a fixed-scope readiness assessment and test outreach with 12 regional operators.",
+    signal: "Regulatory language and procurement questions are converging faster than advisory supply.",
+    risk: "Trust-building matters; avoid selling tooling before advisory credibility is established.",
+    staff: {
+      signal: "Detected increasing AI governance language across healthcare RFPs.",
+      watch: "Monitoring state guidance and vendor-risk disclosure requirements.",
+      forge: "Recommends a productized readiness clinic with executive memo output.",
+      relay: "Links this to municipal AI governance and compliance training opportunities.",
+      vault: "Matches a prior compliance deadline wedge that opened a 21-day entry window.",
+      adviser: "Ranked as the strongest asymmetric opportunity in the current scan."
+    }
   },
   {
-    id: "OBJ-019",
-    title: "Monitor contact lens pricing shifts",
-    status: "Watching",
-    priority: "P2",
-    owner: "Watch",
-    progress: 42,
-    confidence: 78,
-    confidenceTrend: "-4%",
-    momentum: "+3%",
-    momentumLabel: "Pricing movement is active but still uneven",
-    opportunityScore: 72,
-    risk: "Low",
-    urgency: "Observe next 36 hours",
-    lifecycle: "Monitoring",
-    window: "42 days",
-    pressure: "Confidence declining due to inconsistent regional movement",
-    escalation: "No escalation",
-    thesis:
-      "Regional price compression may create acquisition or partnership openings for specialized operators.",
-    recommendation:
-      "Adviser recommends continued monitoring before committing Forge to a positioning package.",
-    nextDecision: "Wait for two more pricing snapshots before positioning work.",
-    recentDevelopments: [
-      "Opportunity confidence declined due to competitor price matching.",
-      "Watch found a second anomaly, but not enough geographic spread.",
-      "Relay deferred Forge planning until the next market snapshot."
-    ],
-    units: [
-      { name: "Watch", contribution: "Detected 4 pricing anomalies across discount channels." },
-      { name: "Signal", contribution: "Scouting adjacent demand shifts in subscription models." },
-      { name: "Relay", contribution: "Holding Forge until anomaly confidence improves." }
-    ]
-  },
-  {
-    id: "OBJ-023",
-    title: "Evaluate acquisition opportunities",
-    status: "Synthesis pending",
-    priority: "P1",
-    owner: "Forge",
-    progress: 81,
+    id: "OP-1011",
+    title: "Automation audits for small manufacturers with labor bottlenecks",
+    elevatorPitch:
+      "A diagnostic service that identifies low-risk automation points in quoting, inventory, scheduling, and QA handoffs.",
+    category: "Manufacturing",
+    quickRoiScore: 88,
+    longRoiScore: 94,
+    opportunityScore: 91,
+    timeTo10k: "1-3 months",
+    timeTo100k: "3-6 months",
+    timeTo1m: "12-24 months",
+    timeToLaunch: "1-3 months",
+    capitalRequirement: "Moderate",
+    launchDifficulty: "Hard",
+    competitionDensity: "Moderate",
+    momentum: 86,
     confidence: 84,
-    confidenceTrend: "-7%",
-    momentum: "-5%",
-    momentumLabel: "Operational pressure increased after founder-risk review",
-    opportunityScore: 79,
-    risk: "Elevated",
-    urgency: "Escalated review",
-    lifecycle: "Risk Gate",
-    window: "9 days",
-    pressure: "Strategic value growing, execution risk rising",
-    escalation: "Risk review requested",
-    thesis:
-      "Two fragmented service providers show strategic fit, but margin quality and leadership continuity require caution.",
-    recommendation:
-      "Adviser recommends pausing outreach until Watch completes continuity-risk review.",
-    nextDecision: "Decide whether to commission deeper diligence package.",
-    recentDevelopments: [
-      "Vault identified a similar failed initiative from 2024.",
-      "Watch elevated founder-dependency risk.",
-      "Forge revised the acquisition screen to include retention stress tests."
-    ],
-    units: [
-      { name: "Forge", contribution: "Drafted acquisition screen and integration hypothesis." },
-      { name: "Vault", contribution: "Recalled failed roll-up pattern from prior market cycle." },
-      { name: "Watch", contribution: "Flagged dependency risk around founder-led revenue." },
-      { name: "Adviser", contribution: "Synthesizing go / no-go recommendation." }
-    ]
+    suggestedNextStep: "Build a one-day audit framework and partner with two local industry associations.",
+    signal: "Operator forums show repeated pain around back-office throughput, not factory-floor robotics.",
+    risk: "Sales cycles can slow if framed as transformation instead of near-term capacity relief.",
+    staff: {
+      signal: "Found recurring demand for pragmatic automation outside enterprise software budgets.",
+      watch: "Flags moderate consultant competition and slower owner-led buying cycles.",
+      forge: "Suggests positioning around capacity recovery, not AI novelty.",
+      relay: "Routes follow-up to Local Services and Automation clusters.",
+      vault: "Recalls successful advisory-led entry in regional logistics operations.",
+      adviser: "Strong long-score; prioritize after the compliance wedge."
+    }
+  },
+  {
+    id: "OP-1022",
+    title: "Vertical SaaS churn rescue for niche subscription businesses",
+    elevatorPitch:
+      "A retention intelligence sprint for small SaaS teams that lack analytics staff but face rising cancellation pressure.",
+    category: "SaaS",
+    quickRoiScore: 84,
+    longRoiScore: 89,
+    opportunityScore: 86,
+    timeTo10k: "2-4 weeks",
+    timeTo100k: "1-3 months",
+    timeTo1m: "12-24 months",
+    timeToLaunch: "2-4 weeks",
+    capitalRequirement: "Low",
+    launchDifficulty: "Moderate",
+    competitionDensity: "Moderate",
+    momentum: 79,
+    confidence: 82,
+    suggestedNextStep: "Package a churn-pattern review with onboarding, pricing, and save-offer recommendations.",
+    signal: "Founder-led SaaS teams are discussing churn diagnosis more than acquisition growth.",
+    risk: "Crowded advice market; needs narrow vertical proof and fast diagnostic output.",
+    staff: {
+      signal: "Detected churn anxiety rising in bootstrapped SaaS communities.",
+      watch: "Flags dense generic consulting competition.",
+      forge: "Recommends a narrow retention sprint with a concrete board-ready report.",
+      relay: "Links related Ecommerce subscription retention threads.",
+      vault: "Recalls pricing-led retention wins from prior subscription audits.",
+      adviser: "Good secondary opportunity if positioned by vertical."
+    }
+  },
+  {
+    id: "OP-1036",
+    title: "Local services AI phone intake modernization",
+    elevatorPitch:
+      "A practical implementation package for clinics, trades, and appointment-heavy services losing leads through missed calls.",
+    category: "Local Services",
+    quickRoiScore: 91,
+    longRoiScore: 83,
+    opportunityScore: 89,
+    timeTo10k: "Immediate",
+    timeTo100k: "1-3 months",
+    timeTo1m: "24+ months",
+    timeToLaunch: "Immediate",
+    capitalRequirement: "Low",
+    launchDifficulty: "Low",
+    competitionDensity: "Dense",
+    momentum: 88,
+    confidence: 80,
+    suggestedNextStep: "Test a narrow missed-call recovery offer with dental and HVAC operators.",
+    signal: "High-intent local buyers show persistent leakage around phone intake and follow-up.",
+    risk: "Vendor market is noisy; differentiation must be operational setup and measured recovery.",
+    staff: {
+      signal: "Found strong demand in appointment-heavy local categories.",
+      watch: "Flags saturation in generic AI receptionist offers.",
+      forge: "Suggests missed-call recovery and booking-rate improvement positioning.",
+      relay: "Routes related Healthcare and Local Services investigations together.",
+      vault: "Recalls prior local automation offers won when framed around revenue recovery.",
+      adviser: "Fast launch path, but competition lowers asymmetry."
+    }
+  },
+  {
+    id: "OP-1040",
+    title: "Regulatory change briefings for crypto accounting teams",
+    elevatorPitch:
+      "A recurring executive briefing service translating fast-moving crypto tax and reporting changes into operational checklists.",
+    category: "Crypto",
+    quickRoiScore: 79,
+    longRoiScore: 87,
+    opportunityScore: 82,
+    timeTo10k: "2-4 weeks",
+    timeTo100k: "3-6 months",
+    timeTo1m: "24+ months",
+    timeToLaunch: "2-4 weeks",
+    capitalRequirement: "Low",
+    launchDifficulty: "Hard",
+    competitionDensity: "Moderate",
+    momentum: 81,
+    confidence: 76,
+    suggestedNextStep: "Interview five crypto-focused accounting practices before building briefing cadence.",
+    signal: "Compliance teams are asking for interpretation velocity, not another news feed.",
+    risk: "Requires expertise credibility and careful language around legal interpretation.",
+    staff: {
+      signal: "Detected repeated demand for operationalized regulatory interpretation.",
+      watch: "Flags policy volatility and professional-liability sensitivity.",
+      forge: "Recommends expert-backed briefings with checklist deliverables.",
+      relay: "Links Compliance and Finance monitoring lanes.",
+      vault: "Recalls newsletter-to-advisory transitions in tax planning niches.",
+      adviser: "Watchlist opportunity; validate authority requirements first."
+    }
+  },
+  {
+    id: "OP-1054",
+    title: "Domain portfolio cleanup for founder-owned microbrands",
+    elevatorPitch:
+      "A low-capital service that audits unused domains, identifies resale candidates, and consolidates brand risk.",
+    category: "Domains",
+    quickRoiScore: 76,
+    longRoiScore: 71,
+    opportunityScore: 74,
+    timeTo10k: "Immediate",
+    timeTo100k: "6-12 months",
+    timeTo1m: "24+ months",
+    timeToLaunch: "Immediate",
+    capitalRequirement: "Low",
+    launchDifficulty: "Low",
+    competitionDensity: "Sparse",
+    momentum: 58,
+    confidence: 73,
+    suggestedNextStep: "Prototype a portfolio audit report and test with founder communities.",
+    signal: "Many operators hold neglected domain portfolios after product pivots.",
+    risk: "Demand may be episodic and ticket sizes could stay small.",
+    staff: {
+      signal: "Found latent cleanup demand in founder communities.",
+      watch: "Flags low urgency and inconsistent buyer motivation.",
+      forge: "Suggests bundling brand-risk cleanup with resale triage.",
+      relay: "Links to Ecommerce and SaaS founder operations lanes.",
+      vault: "Recalls low-ticket service offers requiring high volume to scale.",
+      adviser: "Lower-priority unless paired with broader founder operations service."
+    }
+  },
+  {
+    id: "OP-1062",
+    title: "Retail shrink intelligence for independent specialty stores",
+    elevatorPitch:
+      "A lightweight operations review combining POS patterns, staffing windows, and layout fixes for stores without enterprise loss-prevention teams.",
+    category: "Retail",
+    quickRoiScore: 83,
+    longRoiScore: 78,
+    opportunityScore: 80,
+    timeTo10k: "1-3 months",
+    timeTo100k: "6-12 months",
+    timeTo1m: "24+ months",
+    timeToLaunch: "1-3 months",
+    capitalRequirement: "Moderate",
+    launchDifficulty: "Hard",
+    competitionDensity: "Sparse",
+    momentum: 74,
+    confidence: 77,
+    suggestedNextStep: "Create a shrink-pattern assessment and validate with three specialty retailers.",
+    signal: "Independent operators are seeing margin pressure but lack analytical loss-prevention support.",
+    risk: "Sensitive topic; trust and confidentiality are central to sales motion.",
+    staff: {
+      signal: "Identified margin leakage complaints in specialty retail forums.",
+      watch: "Flags sensitivity around staff monitoring and loss attribution.",
+      forge: "Suggests operational review language, not surveillance framing.",
+      relay: "Routes to Local Services for referral-partner exploration.",
+      vault: "Recalls prior retail analytics offers needed owner-level trust.",
+      adviser: "Plausible watchlist opportunity with careful positioning."
+    }
+  },
+  {
+    id: "OP-1078",
+    title: "Embedded finance vendor-risk scorecards for niche platforms",
+    elevatorPitch:
+      "A scorecard and monitoring service for vertical platforms adding payments, lending, or wallet features without mature risk operations.",
+    category: "Finance",
+    quickRoiScore: 87,
+    longRoiScore: 93,
+    opportunityScore: 90,
+    timeTo10k: "1-3 months",
+    timeTo100k: "3-6 months",
+    timeTo1m: "12-24 months",
+    timeToLaunch: "1-3 months",
+    capitalRequirement: "Moderate",
+    launchDifficulty: "Complex",
+    competitionDensity: "Moderate",
+    momentum: 89,
+    confidence: 83,
+    suggestedNextStep: "Map platform segments adding financial workflows and draft a risk-scorecard sample.",
+    signal: "Vertical platforms are adding financial features faster than internal governance capacity.",
+    risk: "Needs credible compliance expertise and precise scope boundaries.",
+    staff: {
+      signal: "Found embedded finance expansion across niche vertical SaaS categories.",
+      watch: "Monitoring sponsor-bank scrutiny and partner-risk requirements.",
+      forge: "Recommends a scorecard deliverable with quarterly monitoring.",
+      relay: "Links Finance, Compliance, and SaaS investigations.",
+      vault: "Recalls vendor-risk templates from prior compliance operations.",
+      adviser: "High leverage if credibility can be established."
+    }
+  },
+  {
+    id: "OP-1083",
+    title: "Ecommerce returns intelligence for premium accessory brands",
+    elevatorPitch:
+      "A focused analysis service that reduces avoidable returns through SKU patterning, sizing language, and post-purchase expectation design.",
+    category: "Ecommerce",
+    quickRoiScore: 82,
+    longRoiScore: 84,
+    opportunityScore: 83,
+    timeTo10k: "2-4 weeks",
+    timeTo100k: "3-6 months",
+    timeTo1m: "24+ months",
+    timeToLaunch: "2-4 weeks",
+    capitalRequirement: "Low",
+    launchDifficulty: "Moderate",
+    competitionDensity: "Moderate",
+    momentum: 76,
+    confidence: 81,
+    suggestedNextStep: "Build a return-pattern teardown using public reviews and anonymized sample data.",
+    signal: "Premium small brands are squeezed by return costs but lack analyst capacity.",
+    risk: "Requires access to clean return reasons to prove impact.",
+    staff: {
+      signal: "Detected repeated return-cost concerns among premium accessory operators.",
+      watch: "Flags platform policy changes and data-access constraints.",
+      forge: "Suggests SKU teardown plus copy and expectation fixes.",
+      relay: "Links Ecommerce retention and retail margin threads.",
+      vault: "Recalls conversion work improved when paired with post-purchase diagnostics.",
+      adviser: "Useful mid-tier opportunity with fast proof potential."
+    }
+  },
+  {
+    id: "OP-1095",
+    title: "AI procurement policy kits for mid-market legal teams",
+    elevatorPitch:
+      "A template-driven advisory product helping legal and operations teams approve AI vendors without slowing every department.",
+    category: "AI",
+    quickRoiScore: 89,
+    longRoiScore: 91,
+    opportunityScore: 92,
+    timeTo10k: "2-4 weeks",
+    timeTo100k: "1-3 months",
+    timeTo1m: "12-24 months",
+    timeToLaunch: "2-4 weeks",
+    capitalRequirement: "Low",
+    launchDifficulty: "Moderate",
+    competitionDensity: "Moderate",
+    momentum: 92,
+    confidence: 86,
+    suggestedNextStep: "Draft a procurement policy kit and validate with legal operations leaders.",
+    signal: "Internal AI adoption is blocked by approval confusion, not lack of tools.",
+    risk: "Must avoid overclaiming legal coverage; strongest as operations enablement.",
+    staff: {
+      signal: "Detected adoption blockers around procurement and vendor approval.",
+      watch: "Flags policy sensitivity and evolving model-risk requirements.",
+      forge: "Recommends template kit plus decision workflow.",
+      relay: "Links AI, Compliance, and SaaS buyer lanes.",
+      vault: "Recalls policy templates sold well when paired with training.",
+      adviser: "Strong near-term opportunity adjacent to compliance readiness."
+    }
+  },
+  {
+    id: "OP-1104",
+    title: "Healthcare referral leakage mapping for specialty clinics",
+    elevatorPitch:
+      "An operational analysis that identifies where specialty referrals stall and proposes scheduling, follow-up, and partner fixes.",
+    category: "Healthcare",
+    quickRoiScore: 86,
+    longRoiScore: 88,
+    opportunityScore: 87,
+    timeTo10k: "1-3 months",
+    timeTo100k: "3-6 months",
+    timeTo1m: "12-24 months",
+    timeToLaunch: "1-3 months",
+    capitalRequirement: "Moderate",
+    launchDifficulty: "Hard",
+    competitionDensity: "Sparse",
+    momentum: 80,
+    confidence: 82,
+    suggestedNextStep: "Define a referral leakage audit and test with two specialist clinic groups.",
+    signal: "Specialty clinics are discussing lost referrals more than top-of-funnel marketing.",
+    risk: "Data access and workflow sensitivity can slow delivery.",
+    staff: {
+      signal: "Found demand around referral conversion and scheduling breakdowns.",
+      watch: "Flags patient-data handling and operational disruption risk.",
+      forge: "Suggests a leakage map with partner outreach fixes.",
+      relay: "Routes this near Local Services intake modernization.",
+      vault: "Recalls clinics paid for workflow clarity before software replacement.",
+      adviser: "Strategically interesting with credible healthcare access."
+    }
+  },
+  {
+    id: "OP-1117",
+    title: "Back-office automation for independent insurance agencies",
+    elevatorPitch:
+      "A workflow redesign package for renewal reminders, document collection, and carrier follow-up in agencies too small for enterprise automation.",
+    category: "Automation",
+    quickRoiScore: 90,
+    longRoiScore: 86,
+    opportunityScore: 88,
+    timeTo10k: "2-4 weeks",
+    timeTo100k: "1-3 months",
+    timeTo1m: "12-24 months",
+    timeToLaunch: "2-4 weeks",
+    capitalRequirement: "Low",
+    launchDifficulty: "Moderate",
+    competitionDensity: "Moderate",
+    momentum: 85,
+    confidence: 84,
+    suggestedNextStep: "Interview agency owners and build a renewal-workflow teardown offer.",
+    signal: "Independent agencies show recurring manual workload pain with clear operational savings.",
+    risk: "Tool sprawl can complicate implementation unless the offer stays workflow-first.",
+    staff: {
+      signal: "Detected repeated renewal and document-collection bottlenecks.",
+      watch: "Flags varied agency systems and implementation friction.",
+      forge: "Recommends a workflow-first package with optional automation setup.",
+      relay: "Links Finance, Local Services, and Automation lanes.",
+      vault: "Recalls service businesses prefer measurable time recovery.",
+      adviser: "Strong quick-score opportunity with practical launch path."
+    }
   }
 ];
 
-export const objectiveTimeline = [
-  {
-    objective: "OBJ-014",
-    unit: "Watch",
-    phase: "Escalation",
-    priority: "High",
-    time: "10:18",
-    delta: "+2 priority",
-    title: "Regulatory monitoring priority elevated",
-    detail:
-      "New state guidance compressed the likely advisory-entry window and increased buyer urgency.",
-    handoff: "Relay moved Adviser synthesis ahead of the municipal comparison lane.",
-    confidence: "94%"
-  },
-  {
-    objective: "OBJ-023",
-    unit: "Vault",
-    phase: "Memory",
-    priority: "High",
-    time: "10:11",
-    delta: "-7 confidence",
-    title: "Failed 2024 initiative recalled",
-    detail:
-      "Vault identified a prior acquisition attempt with similar founder-led revenue fragility.",
-    handoff: "Watch is reassessing risk before Forge advances the diligence package.",
-    confidence: "90%"
-  },
-  {
-    objective: "OBJ-014",
-    unit: "Signal",
-    phase: "Discovery",
-    priority: "High",
-    time: "09:42",
-    delta: "+12 signal",
-    title: "Underserved compliance pocket surfaced",
-    detail:
-      "Signal isolated healthcare operators with rising AI governance obligations and limited specialist advisory supply.",
-    handoff: "Routed to Watch for regulatory acceleration and Vault for prior advisory-entry parallels.",
-    confidence: "92%"
-  },
-  {
-    objective: "OBJ-019",
-    unit: "Watch",
-    phase: "Monitoring",
-    priority: "Medium",
-    time: "09:47",
-    delta: "-4 confidence",
-    title: "Pricing anomaly confirmed",
-    detail:
-      "Watch detected a second discount cycle in contact lens bundles without matching supplier-cost movement.",
-    handoff: "Relay is holding planning work until one more market snapshot lands.",
-    confidence: "87%"
-  },
-  {
-    objective: "OBJ-014",
-    unit: "Vault",
-    phase: "Recall",
-    priority: "High",
-    time: "09:51",
-    delta: "+2 matches",
-    title: "Historical pattern matched",
-    detail:
-      "Vault recovered a prior sequence where compliance deadlines opened a short advisory-led entry window.",
-    handoff: "Linked evidence package to Adviser synthesis.",
-    confidence: "95%"
-  },
-  {
-    objective: "OBJ-023",
-    unit: "Forge",
-    phase: "Planning",
-    priority: "High",
-    time: "09:58",
-    delta: "revised plan",
-    title: "Acquisition screen drafted",
-    detail:
-      "Forge prepared a diligence screen covering margin durability, founder dependency, cross-sell paths, and integration risk.",
-    handoff: "Sent to Watch for risk tracking and Adviser for prioritization.",
-    confidence: "89%"
-  },
-  {
-    objective: "OBJ-014",
-    unit: "Adviser",
-    phase: "Synthesis",
-    priority: "Critical",
-    time: "10:03",
-    delta: "decision ready",
-    title: "Objective recommendation formed",
-    detail:
-      "Adviser recommends pursuing healthcare compliance readiness first, with municipal AI governance held as second wedge.",
-    handoff: "Decision brief ready for executive review.",
-    confidence: "93%"
-  }
-];
-
-export const taskRoutes = [
-  {
-    label: "Objective intake",
-    route: ["Relay", "Signal", "Watch", "Vault"],
-    outcome: "Convert a pursuit into collection lanes, monitoring scope, and memory search."
-  },
-  {
-    label: "Strategy formation",
-    route: ["Signal", "Vault", "Forge", "Adviser"],
-    outcome: "Turn evidence into positioning, plan options, and executive recommendation."
-  },
-  {
-    label: "Escalation path",
-    route: ["Watch", "Relay", "Forge", "Adviser"],
-    outcome: "Raise risk, re-sequence work, and decide whether to accelerate or pause."
-  }
-];
-
-export const alerts = [
-  {
-    severity: "Escalation",
-    label: "OBJ-023 confidence declined 7% after Vault recalled a failed 2024 initiative.",
-    unit: "Watch"
-  },
-  {
-    severity: "Opportunity",
-    label: "OBJ-014 signal strength increased 12% as regulatory urgency compressed the window.",
-    unit: "Signal"
-  },
-  {
-    severity: "Decision",
-    label: "Adviser recommends action before market saturation increases.",
-    unit: "Adviser"
-  }
-];
-
-export const memoryReferences = [
-  {
-    title: "Compliance wedge pattern",
-    detail: "Prior advisory entry succeeded when regulation moved faster than buyer capability.",
-    unit: "Vault"
-  },
-  {
-    title: "Pricing compression archive",
-    detail: "Historical retail compression produced partnership openings before acquisitions became attractive.",
-    unit: "Vault"
-  },
-  {
-    title: "Acquisition caution record",
-    detail: "Founder-led revenue concentration previously degraded post-close retention.",
-    unit: "Watch"
-  }
+export const terminalEvents = [
+  "Signal ingested Google Trends RSS movement and Google Suggest related searches.",
+  "Signal synthesized opportunities from real related searches, RSS movement, and implementation-intent patterns.",
+  "Watch suppressed 4 noisy trends due to saturation or weak buyer urgency.",
+  "Vault matched trend-derived opportunities against prior pattern memory.",
+  "Adviser elevated 3 asymmetric candidates for executive review."
 ];
 
 export const systemState = {
-  readiness: "Objective Desk Active",
-  continuity: "Live reassessment",
+  readiness: "Opportunity Terminal Active",
+  scanMode: "Live Google Trends RSS and Suggest sweep",
+  indexedSignals: 428,
+  rankedOpportunities: opportunities.length,
+  watchlisted: 0,
+  suppressed: 4,
   lastSweep: "8 min ago",
-  coordinationLatency: "184 ms",
-  activeObjectives: 3,
-  activeThreads: 12,
-  watchedChanges: 27,
-  momentumShifts: 6,
-  decisionMemos: 4,
-  synthesisWindow: "14 min",
-  escalations: 2,
-  orchestrationMode: "Mock objective operations"
+  orchestrationMode: "Real Signal ingestion with local synthesis"
 };
