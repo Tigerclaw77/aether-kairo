@@ -1,0 +1,30 @@
+{
+  "targetPath": "../../../../another-frontend",
+  "route": "/",
+  "mode": "audit",
+  "maxPasses": 3,
+  "qualityThreshold": 85,
+  "referenceImages": [
+    "./references/home-desktop.png",
+    "./references/home-mobile.png"
+  ],
+  "designContract": "./design-contract.example.md",
+  "direction": "Preserve behavior. Prioritize hierarchy, spacing rhythm, responsive composition, and fidelity to the supplied references.",
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "mobile", "width": 390, "height": 844 }
+  ],
+  "start": {
+    "command": "npm",
+    "args": ["run", "dev"],
+    "port": 3000,
+    "readyPath": "/",
+    "timeoutMs": 60000
+  },
+  "evaluator": "deterministic",
+  "apply": {
+    "allowedPaths": ["app", "src", "components", "styles"],
+    "maxFilesPerPass": 6
+  },
+  "artifactsRoot": "../../../../visual-director-evidence"
+}

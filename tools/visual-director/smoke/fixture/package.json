@@ -1,0 +1,7 @@
+{
+  "name": "visual-director-smoke-fixture",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}

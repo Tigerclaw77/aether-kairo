@@ -4,13 +4,17 @@
   "private": true,
   "description": "Aether Kairo operational intelligence dashboard prototype.",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "tools/*"
   ],
   "scripts": {
     "dev": "npm run dev --workspace @aether-kairo/dashboard",
     "build": "npm run build --workspace @aether-kairo/dashboard",
     "lint": "npm run lint --workspace @aether-kairo/dashboard",
-    "typecheck": "npm run typecheck --workspace @aether-kairo/dashboard"
+    "typecheck": "npm run typecheck --workspace @aether-kairo/dashboard",
+    "visual-director": "npm run start --workspace @aether-kairo/visual-director --",
+    "visual-director:smoke": "npm run smoke --workspace @aether-kairo/visual-director",
+    "test:visual-director": "npm run test --workspace @aether-kairo/visual-director"
   },
   "engines": {
     "node": ">=20.0.0"

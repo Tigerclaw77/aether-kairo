@@ -1,0 +1,22 @@
+{
+  "name": "@aether-kairo/visual-director",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bounded visual QA and frontend refinement workflow for local repositories.",
+  "exports": "./src/index.mjs",
+  "bin": {
+    "ak-visual-director": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node ./src/cli.mjs",
+    "smoke": "node ./smoke/run-smoke.mjs",
+    "test": "node --test ./test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "playwright": "^1.54.0"
+  }
+}

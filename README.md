@@ -37,3 +37,9 @@ npm run dev
 ```
 
 The dashboard app runs from `apps/dashboard`.
+
+## Visual Director
+
+AK also includes a headless, reusable visual QA workflow at `tools/visual-director`. It can inspect another local frontend repository, capture desktop/mobile evidence, evaluate visual discrepancies, optionally perform bounded frontend-only refinements, and write pass-by-pass reports.
+
+See [`docs/visual-director.md`](docs/visual-director.md) for architecture, invocation, safety, and current limitations.
